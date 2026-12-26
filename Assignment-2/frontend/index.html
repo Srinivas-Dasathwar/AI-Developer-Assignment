@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Intelligence Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Document AI</h2>
+            </div>
+
+            <button class="new-chat-button" id="newChatButton"
+                    onclick="createNewChat()">
+                + New Chat
+            </button>
+
+            <div class="history-section">
+                <h4>Chat History</h4>
+                <div id="chatList" class="chat-list">
+                    <p class="empty-history">No conversations yet.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                AI Document Intelligence
+            </div>
+        </aside>
+
+        <!-- Main Application -->
+        <div class="main-content">
+
+            <header class="header">
+                <div class="brand">
+                    <div class="brand-icon">D</div>
+                    <div>
+                        <h2>Document Assistant</h2>
+                        <p id="activeChatTitle">New Chat</p>
+                    </div>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Ready
+                </div>
+            </header>
+
+            <main class="chat-container">
+
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">📄</div>
+                    <h1>What would you like to know?</h1>
+                    <p>Upload a PDF document and ask questions about its content.</p>
+
+                    <div class="suggestions">
+                        <button onclick="useSuggestion('Summarize this document')">
+                            Summarize my document
+                        </button>
+
+                        <button onclick="useSuggestion('What are the main points?')">
+                            Find the main points
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages"></div>
+
+            </main>
+
+            <!-- Uploaded Documents -->
+            <section class="documents-section">
+                <div class="documents-heading">
+                    <h3>Uploaded Documents</h3>
+                    <button onclick="loadDocuments()">Refresh</button>
+                </div>
+
+                <div id="documentList" class="document-list">
+                    <p class="empty-documents">No documents uploaded yet.</p>
+                </div>
+            </section>
+
+            <!-- Message Input -->
+            <footer class="input-area">
+
+                <div class="upload-row">
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                    <button class="upload-button" id="uploadButton"
+                            onclick="document.getElementById('fileInput').click()">
+                        + Upload PDF
+                    </button>
+
+                    <span id="uploadStatus"></span>
+                </div>
+
+                <div class="message-box">
+                    <textarea
+                        id="questionInput"
+                        placeholder="Ask something about your documents..."
+                        rows="1"
+                    ></textarea>
+
+                    <button id="sendButton" onclick="sendQuestion()">
+                        Send
+                    </button>
+                </div>
+
+                <p class="footer-note">
+                    Answers are generated using your uploaded documents.
+                </p>
+
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

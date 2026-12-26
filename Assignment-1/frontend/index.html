@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Chat Assistant</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app">
+            <aside class="sidebar">
+                <h2>AI Assistant</h2>
+                <button id="newChat">+ New Chat</button>
+                <p>Powered by Qwen 2.5</p>
+            </aside>
+
+            <main class="chat-container">
+                <header>
+                    <h2>AI Chat Assistant</h2>
+
+                    <div class="api-settings">
+                        <input
+                            type="text"
+                            id="apiUrlInput"
+                            placeholder="Backend API URL">
+                        <button type="button" id="saveApiUrl">Save API</button>
+                        <span id="status">Connecting...</span>
+                    </div>
+                </header>
+
+                <div id="chatMessages" class="messages">
+                    <div class="welcome">
+                        <h2>Hello! How can I help you?</h2>
+                        <p>Ask me anything.</p>
+                    </div>
+                </div>
+
+                <form id="chatForm">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        required>
+                    <button type="submit" id="sendButton">Send</button>
+                </form>
+            </main>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
